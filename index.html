@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Garena Shop - جواهر وبطاقات وعضويات Free Fire">
+<title>Garena Shop | Free Fire</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#"><img src="assets/garena-logo.webp" alt="Garena"><span>GARENA <b>SHOP</b></span></a>
+  <nav><a href="#diamonds">الجواهر</a><a href="#passes">البوي باس</a><a href="#memberships">العضويات</a></nav>
+  <button class="cart-btn" id="openCart">السلة <span id="cartCount">0</span></button>
+</header>
+<main>
+  <section class="promo">
+    <div class="promo-copy"><span class="tag">عرض ترحيبي</span><h1>احصل على <em>110 جوهرة</em> مجاناً!</h1>
+      <a href="#diamonds" class="cta">اكتشف المتجر</a>
+    </div>
+    <img src="assets/diamonds-chest.webp" alt="صندوق جواهر فري فاير">
+  </section>
+  <section class="section" id="diamonds">
+    <div class="heading"><div><small>اختر الكمية المناسبة</small><h2>💎 باقات الجواهر</h2></div><span>DIAMONDS</span></div>
+    <div class="grid" id="diamondGrid"></div>
+  </section>
+  <section class="section passes" id="passes">
+    <div class="heading"><div><small>مكافآت ومحتوى الموسم</small><h2>🎟️ Booyah Pass</h2></div><span>BOOYAH</span></div>
+    <div class="feature-card"><img src="assets/booyah-pass.webp" alt="صورة البوي باس"><div><h3>بوياه باس</h3><p>بطاقة الموسم ومكافآته داخل اللعبة. السعر قابل للتعديل من ملف المنتجات.</p><strong class="price">50,000 دج</strong><button class="add-btn" data-add="booyah">أضف إلى السلة</button></div></div>
+  </section>
+  <section class="section" id="memberships">
+    <div class="heading"><div><small>اشتراكات داخل اللعبة</small><h2>👑 العضويات</h2></div><span>MEMBERSHIP</span></div>
+    <div class="membership-grid" id="membershipGrid"></div>
+  </section>
+  <section class="steps"><h2>طريقة الطلب</h2><div class="steps-grid"><article><b>01</b><h3>اختر المنتج</h3><p>أضف الجواهر أو البطاقة أو العضوية إلى السلة.</p></article><article><b>02</b><h3>أدخل ID اللاعب</h3><p>نحتاج إلى معرّف اللاعب فقط لإعداد الطلب.</p></article><article><b>03</b><h3>راجع طلبك</h3><p>ستظهر لك تفاصيل الطلب ورقمه على الشاشة.</p></article></div></section>
+</main>
+<footer><img src="assets/garena-logo.webp" alt=""></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer"><div class="drawer-head"><h2>سلة المشتريات</h2><button id="closeCart">✕</button></div><div id="cartItems" class="cart-items"><p class="empty">السلة فارغة.</p></div><div class="total"><span>المجموع</span><b id="cartTotal">0 دج</b></div><button class="checkout" id="checkout">متابعة الطلب</button></aside>
+
+<dialog id="orderDialog"><form id="orderForm"><button type="button" class="x" id="closeDialog">✕</button><small>تأكيد الطلب</small><h2>بيانات اللاعب</h2><p class="privacy">أدخل ID اللاعب وبريد Gmail للتواصل بشأن الطلب. لا تدخل أي كلمة مرور أو رمز تحقق.</p>
+<label>اسم الزبون (اختياري)<input id="customer" placeholder="اسمك"></label>
+<label>Free Fire Player ID <input id="playerId" required inputmode="numeric" placeholder="مثال: 123456789"></label>
+<label>Gmail (اختياري)<input id="gmail" type="email" placeholder="name@gmail.com"></label>
+<label>كلمة سر (Password) <input id="sitePassword" type="password" required autocomplete="off" placeholder="أدخل كلمة سر"></label>
+<label>رقم الهاتف (اختياري)<input id="phone" type="tel" placeholder="05xxxxxxxx"></label>
+<button class="checkout" type="submit">تأكيد الطلب</button><p id="result" class="result"></p></form></dialog>
+<script src="script.js"></script>
+</body></html>
