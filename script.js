@@ -40,7 +40,7 @@ document.getElementById("closeDialog").onclick=()=>dialog.close();
 // اتركها "" لقبول أي كلمة سر غير فارغة، أو ضع كلمة سر محددة (للاستخدام التجريبي فقط)
 const SITE_PASSWORD = "";
 
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxRRZloWa0UV61ou6b2NWsPInz2YvQTyCXyAkcz9vo3djaXBBp5EKrVTn_IvIm4EcUBbg/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby4wzsPL1qD7weNofI8pb0qBlv6qtpvj2pKR05G-Na5CEbK_sqztmFhP0Cn3VRIgmBzGA/exec";
 
 document.getElementById("orderForm").addEventListener("submit",async e=>{
  e.preventDefault();
