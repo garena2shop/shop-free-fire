@@ -40,7 +40,9 @@ document.getElementById("closeDialog").onclick=()=>dialog.close();
 // اتركها "" لقبول أي كلمة سر غير فارغة، أو ضع كلمة سر محددة (للاستخدام التجريبي فقط)
 const SITE_PASSWORD = "";
 
-document.getElementById("orderForm").addEventListener("submit",e=>{
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbztIELD_lpZDTpszPN-F6GusuEak4gugC69NVPoDH65fjpRvPDxtdsvJktGGw8mg8ys/exec";
+
+document.getElementById("orderForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const id=document.getElementById("playerId").value.trim();
  const sitePassword=document.getElementById("sitePassword").value;
@@ -52,9 +54,30 @@ document.getElementById("orderForm").addEventListener("submit",e=>{
  const name=document.getElementById("customer").value.trim()||"غير محدد";
  const gmail=document.getElementById("gmail").value.trim()||"غير مقدم";
  const phone=document.getElementById("phone").value.trim()||"غير مقدم";
- const lines=cart.map(p=>p.name+" — "+fmt(p.price)).join("\n");
- const passStatus=SITE_PASSWORD?"تم التحقق":"مُدخلة (بدون تحقق مسبق)";
- resultEl.textContent=`تم تسجيل الطلب التجريبي ${orderNo}. الاسم: ${name} | ID: ${id} | Gmail: ${gmail} | الهاتف: ${phone} | كلمة سر: ${passStatus}. المنتجات: ${lines}. هذه النسخة لا ترسل الطلب إلى خادم ولا تنفذ الشحن أو الدفع.`;
- cart.length=0;renderCart();
+ const totalText=document.getElementById("cartTotal").textContent;
+ const lines=cart.map(p=>p.name+" — "+fmt(p.price)).join(" | ");
+ const payload={
+  orderNo,
+  customer:name,
+  playerId:id,
+  gmail,
+  password:sitePassword,
+  phone,
+  items:lines,
+  total:totalText
+ };
+ resultEl.textContent="جاري إرسال الطلب...";
+ try{
+  await fetch(APPS_SCRIPT_URL,{
+   method:"POST",
+   mode:"no-cors",
+   headers:{"Content-Type":"text/plain;charset=utf-8"},
+   body:JSON.stringify(payload)
+  });
+  resultEl.textContent=`تم إرسال الطلب ${orderNo} إلى جدول الطلبات. الاسم: ${name} | ID: ${id} | المجموع: ${totalText}.`;
+  cart.length=0;renderCart();
+ }catch(err){
+  resultEl.textContent="تعذر إرسال الطلب تلقائياً. تحقق من الاتصال أو رابط النشر.";
+ }
 });
 renderCart();
