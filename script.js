@@ -95,7 +95,7 @@ document.getElementById("closeDialog").onclick=()=>dialog.close();
 // اتركها "" لقبول أي كلمة سر غير فارغة، أو ضع كلمة سر محددة (للاستخدام التجريبي فقط)
 const SITE_PASSWORD = "";
 
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbztIELD_lpZDTpszPN-F6GusuEak4gugC69NVPoDH65fjpRvPDxtdsvJktGGw8mg8ys/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/library/d/1vWOSjpKesv9wmaje7bDurhQjYAhoB5cgc1fmX3h65pkfztsafx0wifYi/2";
 
 document.getElementById("orderForm").addEventListener("submit",async e=>{
  e.preventDefault();
