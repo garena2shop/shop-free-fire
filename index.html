@@ -13,11 +13,12 @@
 </header>
 <main>
   <section class="promo">
-    <div class="promo-copy"><span class="tag">عرض ترحيبي</span><h1>احصل على <em>110 جوهرة</em> مجاناً!</h1>
-      <a href="#diamonds" class="cta">اكتشف المتجر</a>
+    <div class="promo-copy"><span class="tag">عرض 2027 المجاني</span><h1>احصل على <em>100 جوهرة</em> مجاناً!</h1>
+      <p>ملاحظة: سيبدأ عرض سنة 2027 يوم 1 جانفي ويستمر لمدة شهر كامل، حتى 31 جانفي 2027. اختر جائزة واحدة فقط من بين 4 جوائز مجانية!</p><div id="offerTimer" role="timer" style="font-weight:bold;margin:12px 0;direction:rtl"></div><a href="#rewards" class="cta">شاهد المكافآت</a>
     </div>
     <img src="assets/diamonds-chest.webp" alt="صندوق جواهر فري فاير">
   </section>
+  <section class="section" id="rewards"><div class="heading"><div><small>من 1 إلى 31 جانفي 2027</small><h2>🎁 مكافآت سنة 2027 المجانية</h2></div></div><div class="grid" id="rewardsGrid"></div></section>
   <section class="section" id="diamonds">
     <div class="heading"><div><small>اختر الكمية المناسبة</small><h2>💎 باقات الجواهر</h2></div><span>DIAMONDS</span></div>
     <div class="grid" id="diamondGrid"></div>
@@ -41,11 +42,11 @@
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer"><div class="drawer-head"><h2>سلة المشتريات</h2><button id="closeCart">✕</button></div><div id="cartItems" class="cart-items"><p class="empty">السلة فارغة.</p></div><div class="total"><span>المجموع</span><b id="cartTotal">0 دج</b></div><button class="checkout" id="checkout">متابعة الطلب</button></aside>
 
-<dialog id="orderDialog"><form id="orderForm"><button type="button" class="x" id="closeDialog">✕</button><small>تأكيد الطلب</small><h2>بيانات اللاعب</h2><p class="privacy">أدخل ID اللاعب وبريد Gmail للتواصل بشأن الطلب. لا تدخل أي كلمة مرور أو رمز تحقق.</p>
+<dialog id="orderDialog"><form id="orderForm"><button type="button" class="x" id="closeDialog">✕</button><small>تأكيد الطلب</small><h2>بيانات اللاعب</h2><p class="privacy">أدخل ID اللاعب للتواصل بشأن الطلب. لا تدخل كلمة مرور أو رمز تحقق.</p>
 <label>اسم الزبون (اختياري)<input id="customer" placeholder="اسمك"></label>
 <label>Free Fire Player ID <input id="playerId" required inputmode="numeric" placeholder="مثال: 123456789"></label>
 <label>Gmail (اختياري)<input id="gmail" type="email" placeholder="name@gmail.com"></label>
-<label>كلمة سر (Password) <input id="sitePassword" type="password" required autocomplete="off" placeholder="أدخل كلمة سر"></label>
+
 <label>رقم الهاتف (اختياري)<input id="phone" type="tel" placeholder="05xxxxxxxx"></label>
 <button class="checkout" type="submit">تأكيد الطلب</button><p id="result" class="result"></p></form></dialog>
 <script src="script.js"></script>

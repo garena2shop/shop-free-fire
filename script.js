@@ -1,6 +1,6 @@
 // الأسعار بالدينار الجزائري. عدّلها حسب أسعارك الفعلية قبل نشر المتجر.
 const products = [
- {id:"g100free",name:"100 جوهرة مجاناً",price:0,kind:"diamond",note:"عرض ترحيبي مجاني",free:true},
+ {id:"g100free",name:"100 جوهرة مجاناً",price:0,kind:"diamond",note:"مكافأة 2027 المجانية",free:true},
  {id:"g100",name:"100 جوهرة",price:13000,kind:"diamond",note:"باقة جواهر"},
  {id:"g220",name:"220 جوهرة",price:28600,kind:"diamond",note:"باقة جواهر"},
  {id:"g330",name:"330 جوهرة",price:42900,kind:"diamond",note:"باقة جواهر"},
@@ -39,44 +39,39 @@ if(codesGrid){
 document.getElementById("membershipGrid").innerHTML=products.filter(p=>p.kind==="membership").map(p=>`<article class="membership"><img src="${imgMap[p.id]}" alt="${p.name}"><div><h3>${p.name}</h3><p>عضوية داخل اللعبة. حدّد السعر وتوفّر الخدمة قبل استقبال الطلبات.</p><strong class="price">${priceLabel(p)}</strong><button class="add-btn" data-add="${p.id}">أضف إلى السلة</button></div></article>`).join("");
 document.querySelector("#passes .feature-card .add-btn").dataset.add="booyah";
 
-// عداد تنازلي 7 أيام لعرض 100 جوهرة مجاناً
-const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-const COUNTDOWN_KEY = "garena_free_100_end";
-let freeOfferEnd = Number(localStorage.getItem(COUNTDOWN_KEY));
-if (!freeOfferEnd || Number.isNaN(freeOfferEnd)) {
- freeOfferEnd = Date.now() + SEVEN_DAYS_MS;
- localStorage.setItem(COUNTDOWN_KEY, String(freeOfferEnd));
+// عرض جانفي 2027 بتوقيت الجزائر، موحد لجميع الزوار.
+const offerStart = Date.parse("2027-01-01T00:00:00+01:00");
+const freeOfferEnd = Date.parse("2027-02-01T00:00:00+01:00");
+const rewards = [
+ {id:"reward_g100",name:"100 جوهرة مجاناً",price:0,kind:"diamond",note:"مكافأة 2027",free:true},
+ {id:"reward_weekly",name:"العضوية الأسبوعية مجاناً",price:0,kind:"membership",img:"assets/weekly-membership.webp",note:"مكافأة 2027",free:true},
+ {id:"reward_booyah",name:"Booyah Pass مجاناً",price:0,kind:"pass",img:"assets/booyah-pass.webp",note:"مكافأة 2027",free:true},
+ {id:"reward_rose",name:"كود رقصة الوردة مجاناً",price:0,kind:"code",img:"assets/emote-rose.jpg",note:"مكافأة 2027",free:true}
+];
+products.push(...rewards);
+const rewardGrid=document.getElementById("rewardsGrid");
+rewardGrid.innerHTML=rewards.map(p=>`<article class="product"><img src="${p.img||imgMap.diamond}" alt="${p.name}"><h3>${p.name}</h3><p>مكافأة سنة 2027 — اختر جائزة واحدة فقط</p><strong class="price">مجاناً</strong><button class="add-btn reward-btn" data-add="${p.id}">اختر هذه الجائزة</button></article>`).join("");
+// الجوهرة المجانية تظهر في قسم المكافآت فقط لتجنب تكرار العداد.
+document.querySelector('#diamondGrid [data-add="g100free"]')?.closest('article')?.remove();
+function updateFreeCountdown(){
+ const now=Date.now(), active=now>=offerStart && now<freeOfferEnd;
+ const el=document.getElementById("freeCountdown");
+ const diff=(now<offerStart?offerStart:freeOfferEnd)-now;
+ const d=Math.max(0,Math.ceil(diff/86400000));
+ const msg=now<offerStart?`يبدأ العرض بعد ${d} يوم`:now>=freeOfferEnd?"انتهى العرض":`باقي ${d} يوم على نهاية العرض`;
+ if(el) el.textContent=msg;
+ const timer=document.getElementById('offerTimer');
+ if(timer){const seconds=Math.max(0,Math.floor(diff/1000));const days=Math.floor(seconds/86400),hours=Math.floor(seconds%86400/3600),minutes=Math.floor(seconds%3600/60),secs=seconds%60;timer.textContent=now>=freeOfferEnd?'انتهى العرض':`${now<offerStart?'الوقت المتبقي لبداية العرض':'الوقت المتبقي لنهاية العرض'}: ${days} يوم ${hours} ساعة ${minutes} دقيقة ${secs} ثانية`;}
+ document.querySelectorAll('.reward-btn').forEach(b=>{b.disabled=!active;b.textContent=active?'اختر هذه الجائزة':msg;});
 }
-function updateFreeCountdown() {
- const el = document.getElementById("freeCountdown");
- if (!el) return;
- const diff = freeOfferEnd - Date.now();
- if (diff <= 0) {
-  el.textContent = "انتهى العرض";
-  const btn = document.querySelector('[data-add="g100free"]');
-  if (btn) {
-   btn.disabled = true;
-   btn.textContent = "انتهى العرض";
-   btn.style.opacity = "0.6";
-   btn.style.cursor = "not-allowed";
-  }
-  return;
- }
- const d = Math.floor(diff / (1000 * 60 * 60 * 24));
- const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
- const m = Math.floor((diff / (1000 * 60)) % 60);
- const s = Math.floor((diff / 1000) % 60);
- const pad = n => String(n).padStart(2, "0");
- el.textContent = `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
-}
-updateFreeCountdown();
-setInterval(updateFreeCountdown, 1000);
+updateFreeCountdown();setInterval(updateFreeCountdown,1000);
 
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-add]");if(!b)return;
  const p=products.find(x=>x.id===b.dataset.add);if(!p)return;
- if(p.free && freeOfferEnd - Date.now() <= 0){alert("انتهت مدة عرض 100 جوهرة مجاناً.");return;}
+ if(p.free && (Date.now()<offerStart || Date.now()>=freeOfferEnd)){alert("العرض متاح خلال شهر جانفي 2027 فقط.");return;}
  if(!p.price && !p.free){alert("هذا المنتج يحتاج تحديد السعر والتوفر أولاً. عدّل السعر في script.js.");return;}
+ if(p.free){const existing=cart.findIndex(x=>x.free);if(existing>=0)cart.splice(existing,1);}
  cart.push(p);renderCart();openDrawer();
 });
 function renderCart(){
@@ -92,19 +87,19 @@ const dialog=document.getElementById("orderDialog");
 document.getElementById("checkout").onclick=()=>{if(!cart.length){alert("السلة فارغة.");return;}closeDrawer();dialog.showModal();};
 document.getElementById("closeDialog").onclick=()=>dialog.close();
 
-// اتركها "" لقبول أي كلمة سر غير فارغة، أو ضع كلمة سر محددة (للاستخدام التجريبي فقط)
-const SITE_PASSWORD = "";
 
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbypwNwbcznI7MsExSDv0Gu83FJuo6TkyPbswMzOug6Q9Q0DPEvFukF-B1uXEcXB_GcR7A/exec";
+
+const APPS_SCRIPT_URL = "https://script.google.com/macros/library/d/1vWOSjpKesv9wmaje7bDurhQjYAhoB5cgc1fmX3h65pkfztsafx0wifYi/2";
 
 document.getElementById("orderForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const id=document.getElementById("playerId").value.trim();
- const sitePassword=document.getElementById("sitePassword").value;
+ 
  const resultEl=document.getElementById("result");
  if(!id)return;
- if(!sitePassword.trim()){resultEl.textContent="أدخل كلمة سر.";return;}
- if(SITE_PASSWORD && sitePassword!==SITE_PASSWORD){resultEl.textContent="كلمة السر غير صحيحة.";return;}
+ if(cart.some(p=>p.free) && (Date.now()<offerStart || Date.now()>=freeOfferEnd)){resultEl.textContent="انتهت صلاحية العرض أو لم يبدأ بعد.";return;}
+
+
  const orderNo="GS-"+Math.random().toString(36).slice(2,8).toUpperCase();
  const name=document.getElementById("customer").value.trim()||"غير محدد";
  const gmail=document.getElementById("gmail").value.trim()||"غير مقدم";
@@ -116,7 +111,6 @@ document.getElementById("orderForm").addEventListener("submit",async e=>{
   customer:name,
   playerId:id,
   gmail,
-  password:sitePassword,
   phone,
   items:lines,
   total:totalText
