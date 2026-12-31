@@ -126,18 +126,25 @@ const dialog=document.getElementById("orderDialog");
 document.getElementById("checkout").onclick=()=>{if(!cart.length){alert("السلة فارغة.");return;}closeDrawer();dialog.showModal();};
 document.getElementById("closeDialog").onclick=()=>dialog.close();
 
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8jdwEmtlEvrDtQ1nCuxaeQVbpKW2g1yMWPujjH7naFiwwCgpscU4eHT8YFNLPwifWyQ/exec";
 
+async function submitOrderToSheet(orderData) {
+ const response = await fetch(GOOGLE_SCRIPT_URL, {
+  method: "POST",
+  headers: { "Content-Type": "text/plain;charset=utf-8" },
+  body: JSON.stringify(orderData)
+ });
 
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxo4w1_yH_TeIFqWvrZ4QnUG-g8tr70gmHSOnyWDhrRHFHEBROgkTVGBvk6w5-MQF-a/exec";
+ return response.json();
+}
 
 document.getElementById("orderForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const id=document.getElementById("playerId").value.trim();
- 
+
  const resultEl=document.getElementById("result");
  if(!id)return;
  if(cart.some(p=>p.free) && (Date.now()<offerStart || Date.now()>=freeOfferEnd)){resultEl.textContent="انتهت صلاحية العرض أو لم يبدأ بعد.";return;}
-
 
  const orderNo="GS-"+Math.random().toString(36).slice(2,8).toUpperCase();
  const name=document.getElementById("customer").value.trim()||"غير محدد";
@@ -147,6 +154,7 @@ document.getElementById("orderForm").addEventListener("submit",async e=>{
  const totalText=document.getElementById("cartTotal").textContent;
  const lines=cart.map(p=>p.name+" — "+priceLabel(p)).join(" | ");
  const payload={
+  orderId:orderNo,
   orderNo,
   customer:name,
   customer_name:name,
@@ -156,24 +164,37 @@ document.getElementById("orderForm").addEventListener("submit",async e=>{
   password,
   contact:phone,
   phone,
+  item:lines,
   item_id:cart.map(p=>p.id).join(", "),
   item_name:lines,
   items:lines,
   qty:cart.length,
-  total:totalText
+  price:totalText,
+  total:totalText,
+  notes:`الاسم: ${name} | العدد: ${cart.length}`
  };
  resultEl.textContent="جاري إرسال الطلب...";
  try{
-  await fetch(APPS_SCRIPT_URL,{
-   method:"POST",
-   mode:"no-cors",
-   headers:{"Content-Type":"text/plain;charset=utf-8"},
-   body:JSON.stringify(payload)
-  });
+  const result=await submitOrderToSheet(payload);
+  if(result && result.status==="error"){
+   throw new Error(result.message || "Apps Script error");
+  }
   resultEl.textContent=`تم إرسال الطلب ${orderNo} إلى جدول الطلبات. الاسم: ${name} | ID: ${id} | المجموع: ${totalText}.`;
   cart.length=0;renderCart();
  }catch(err){
-  resultEl.textContent="تعذر إرسال الطلب تلقائياً. تحقق من الاتصال أو رابط النشر.";
+  // احتياط في حال حجب المتصفح قراءة الاستجابة رغم وصول الطلب
+  try{
+   await fetch(GOOGLE_SCRIPT_URL,{
+    method:"POST",
+    mode:"no-cors",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(payload)
+   });
+   resultEl.textContent=`تمت محاولة إرسال الطلب ${orderNo}. تحقق من جدول Google Sheets للتأكد.`;
+   cart.length=0;renderCart();
+  }catch(fallbackErr){
+   resultEl.textContent="تعذر إرسال الطلب تلقائياً. تحقق من الاتصال أو رابط النشر.";
+  }
  }
 });
 renderCart();
